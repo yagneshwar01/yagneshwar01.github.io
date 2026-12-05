@@ -276,6 +276,20 @@ footer {
         padding: 6px 8px;
     }
 }
+#typing {
+    color: #ff3d87;
+}
+
+.cursor {
+    color: #ff3d87;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
 </style>
 </head>
 
@@ -299,7 +313,9 @@ footer {
 
         <h1>Hi, I'm <span>Kommi Yagneshwar</span></h1>
 
-        <h3>ECE Student | Aspiring Developer</h3>
+     <h3 class="typing-line">
+    I'm a <span id="typing"></span><span class="cursor">|</span>
+</h3>
 
         <p>
         I'm a technology enthusiast exploring the world
@@ -429,6 +445,47 @@ footer {
     <p>© 2026 Your Name | Personal Portfolio</p>
     <p>Designed with passion ❤️</p>
 </footer>
+<script>
+const words = [
+    "ECE Student",
+    "Aspiring Developer",
+    "Technology Enthusiast",
+    "Future Software Developer"
+];
 
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const element = document.getElementById("typing");
+    const currentWord = words[wordIndex];
+
+    if (!deleting) {
+        element.textContent =
+            currentWord.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1300);
+            return;
+        }
+    } else {
+        element.textContent =
+            currentWord.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 55 : 100);
+}
+
+typeEffect();
+</script>
 </body>
 </html>
