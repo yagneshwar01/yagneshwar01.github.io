@@ -446,46 +446,43 @@ footer {
     <p>Designed with passion ❤️</p>
 </footer>
 <script>
-const words = [
-    "ECE Student",
-    "Aspiring Developer",
-    "Technology Enthusiast",
-    "Future Software Developer"
-];
+document.addEventListener("DOMContentLoaded", function () {
+    const words = [
+        "ECE Student",
+        "Aspiring Developer",
+        "Technology Enthusiast",
+        "Future Software Developer"
+    ];
 
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
+    const typing = document.getElementById("typing");
 
-function typeEffect() {
-    const element = document.getElementById("typing");
-    const currentWord = words[wordIndex];
+    if (!typing) return;
 
-    if (!deleting) {
-        element.textContent =
-            currentWord.substring(0, charIndex + 1);
-        charIndex++;
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-        if (charIndex === currentWord.length) {
+    function typeEffect() {
+        const currentWord = words[wordIndex];
+
+        charIndex += deleting ? -1 : 1;
+        typing.textContent = currentWord.substring(0, charIndex);
+
+        let speed = deleting ? 50 : 100;
+
+        if (!deleting && charIndex === currentWord.length) {
             deleting = true;
-            setTimeout(typeEffect, 1300);
-            return;
-        }
-    } else {
-        element.textContent =
-            currentWord.substring(0, charIndex - 1);
-        charIndex--;
-
-        if (charIndex === 0) {
+            speed = 1500;
+        } else if (deleting && charIndex === 0) {
             deleting = false;
             wordIndex = (wordIndex + 1) % words.length;
         }
+
+        setTimeout(typeEffect, speed);
     }
 
-    setTimeout(typeEffect, deleting ? 55 : 100);
-}
-
-typeEffect();
+    typeEffect();
+});
 </script>
 </body>
 </html>
