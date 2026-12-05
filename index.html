@@ -368,6 +368,52 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+#hobbies {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.hobbies-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.hobby-card {
+    background: #250b19;
+    padding: 30px 20px;
+    border: 1px solid #ff4f9a;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.hobby-card h3 {
+    color: #ff75b5;
+    margin-bottom: 12px;
+}
+
+.hobby-card p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+.hobby-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 18px #ff4f9a;
+}
+
+@media (max-width: 768px) {
+    .hobbies-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .hobbies-container {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
@@ -381,7 +427,7 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
-    <a href="#services">Services</a>
+    <a href="#hobbies">Hobbies</a>
     <a href="#contact">Contact</a>
 </nav>
 </header>
@@ -535,27 +581,39 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     </div>
 </section>
 
-<section id="services">
-    <h2 class="section-title">My <span>Interests</span></h2>
+<section id="hobbies">
+    <h2>My Hobbies</h2>
 
-    <div class="card-container">
+    <div class="hobbies-container">
 
-        <div class="card">
-            <h3>Web Development</h3>
-            <p>Learning to create responsive
-            and attractive websites.</p>
+        <div class="hobby-card">
+            <h3>Photography</h3>
+            <p>Capturing beautiful moments and exploring creativity through photos.</p>
         </div>
 
-        <div class="card">
-            <h3>Software Development</h3>
-            <p>Exploring programming and
-            problem-solving.</p>
+        <div class="hobby-card">
+            <h3>Listening to Music</h3>
+            <p>Enjoying music and discovering different songs and genres.</p>
         </div>
 
-        <div class="card">
-            <h3>Technology & Innovation</h3>
-            <p>Interested in exploring
-            creative technology solutions.</p>
+        <div class="hobby-card">
+            <h3>Travelling</h3>
+            <p>Exploring new places and experiencing different environments.</p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Learning New Technologies</h3>
+            <p>Exploring new technologies and improving my technical knowledge.</p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Playing Cricket</h3>
+            <p>Enjoying cricket and developing teamwork and sportsmanship.</p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Playing Chess</h3>
+            <p>Improving logical thinking and problem-solving through chess.</p>
         </div>
 
     </div>
