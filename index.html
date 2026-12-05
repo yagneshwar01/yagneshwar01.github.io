@@ -290,6 +290,84 @@ footer {
         opacity: 0;
     }
 }
+
+#skills {
+    padding: 130px 7% 80px;
+    min-height: 100vh;
+    scroll-margin-top: 100px;
+}
+
+#skills .section-title {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 45px;
+}
+
+.skill-category {
+    margin-bottom: 45px;
+}
+
+.skill-category h3 {
+    font-size: 23px;
+    color: #ffffff;
+    margin-bottom: 22px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,120,160,0.25);
+    border-radius: 18px;
+    min-height: 145px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.skill-card i {
+    font-size: 42px;
+    color: #ff8eae;
+}
+
+.skill-card p {
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.skill-card small {
+    color: #ff9bb8;
+    font-size: 13px;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff719c;
+    box-shadow: 0 8px 25px rgba(255,80,130,0.25);
+}
+
+@media (max-width: 900px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
