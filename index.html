@@ -1,23 +1,434 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Personal Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio | Developer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #17040e;
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+:root {
+    --pink: #ff3d87;
+    --burgundy: #400c25;
+    --card: #2b0b1c;
+    --muted: #d5aaba;
+}
+
+header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: rgba(65, 10, 37, .9);
+    border: 1px solid #8d2851;
+    border-radius: 40px;
+    backdrop-filter: blur(12px);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    background: var(--pink);
+    box-shadow: 0 0 15px var(--pink);
+}
+
+section {
+    padding: 90px 9%;
+    scroll-margin-top: 85px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: radial-gradient(
+        circle at 75% 40%,
+        #701439 0%,
+        #300b20 40%,
+        #17040e 75%
+    );
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.tag {
+    color: var(--pink);
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+h1 span, h2 span {
+    color: var(--pink);
+}
+
+.hero h3 {
+    color: #f3b5cc;
+    font-size: 23px;
+}
+
+p {
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+.profile {
+    width: 290px;
+    height: 330px;
+    flex-shrink: 0;
+    border: 2px solid var(--pink);
+    border-radius: 25px;
+    background: linear-gradient(145deg, #75153e, #260817);
+    box-shadow: 0 0 35px #ff3d8755;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.profile-content {
+    padding: 20px;
+}
+
+.profile-icon {
+    font-size: 75px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin: 12px 8px 12px 0;
+    box-shadow: 0 0 15px #ff3d8755;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px var(--pink);
+}
+
+.socials a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 35px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #69213f;
+    padding: 25px;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--pink);
+    box-shadow: 0 0 22px #ff3d8733;
+}
+
+.card h3 {
+    color: var(--pink);
+    margin-bottom: 12px;
+}
+
+.about-box {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #69213f;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill {
+    background: #491329;
+    border: 1px solid var(--pink);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+}
+
+.project-card {
+    overflow: hidden;
+}
+
+.project-image {
+    background: linear-gradient(135deg, #71153e, #260817);
+    border-radius: 12px;
+    min-height: 125px;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+    background: var(--card);
+    padding: 35px;
+    border-radius: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #69213f;
+    color: var(--muted);
+}
+
+@media(max-width: 800px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        padding-top: 55px;
+    }
+
+    .profile {
+        width: 220px;
+        height: 240px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+
+@media(max-width: 400px) {
+    nav {
+        gap: 2px;
+        padding: 8px;
+    }
+
+    nav a {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>Welcome to My Portfolio!</h1>
+<header>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+</nav>
+</header>
 
-    <h2>About Me</h2>
+<section class="hero" id="home">
 
-    <p>Hello! I am a student
-    interested in technology and
-    learning web development.</p>
+    <div class="hero-text">
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
 
-    <h2>My Education</h2>
+        <h1>Hi, I'm <span>Your Name</span></h1>
 
-    <p>I am pursuing my degree in
-    Electronics and Communication Engineering.</p>
+        <h3>ECE Student | Aspiring Developer</h3>
+
+        <p>
+        I'm a technology enthusiast exploring the world
+        of software development, web design and innovation.
+        I'm currently learning new skills and building
+        my journey one project at a time.
+        </p>
+
+        <a href="#about" class="btn">About Me</a>
+        <a href="#contact" class="btn">Contact Me</a>
+
+        <div class="socials">
+            <a href="https://github.com/yagneshwar01"
+               target="_blank">GitHub</a>
+            <a href="#" target="_blank">LinkedIn</a>
+            <a href="#" target="_blank">Instagram</a>
+        </div>
+    </div>
+
+    <div class="profile">
+        <div class="profile-content">
+            <div class="profile-icon">👤</div>
+            <h3>Your Photo</h3>
+            <p>Photo coming soon</p>
+        </div>
+    </div>
+
+</section>
+
+<section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-box">
+        <h3>My Introduction</h3>
+        <p>
+        I am an Electronics and Communication Engineering
+        student with an interest in technology and software.
+        I enjoy learning new concepts, exploring creative
+        ideas and developing my technical knowledge.
+        My goal is to become a skilled developer and
+        create useful real-world solutions.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills">
+        <div class="skill">HTML - Learning</div>
+        <div class="skill">CSS - Learning</div>
+        <div class="skill">JavaScript - Beginner</div>
+        <div class="skill">Python - Exploring</div>
+        <div class="skill">GitHub - Learning</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="card-container">
+
+        <div class="card project-card">
+            <div class="project-image">💻</div>
+            <h3>Project 01</h3>
+            <p>My first web development project
+            is coming soon.</p>
+        </div>
+
+        <div class="card project-card">
+            <div class="project-image">🤖</div>
+            <h3>Project 02</h3>
+            <p>Exploring innovative software ideas.</p>
+        </div>
+
+        <div class="card project-card">
+            <div class="project-image">🚀</div>
+            <h3>Project 03</h3>
+            <p>New projects will be added here.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="services">
+    <h2 class="section-title">My <span>Interests</span></h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Learning to create responsive
+            and attractive websites.</p>
+        </div>
+
+        <div class="card">
+            <h3>Software Development</h3>
+            <p>Exploring programming and
+            problem-solving.</p>
+        </div>
+
+        <div class="card">
+            <h3>Technology & Innovation</h3>
+            <p>Interested in exploring
+            creative technology solutions.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+
+    <div class="contact-box">
+        <h3>Let's Connect!</h3>
+        <p>Have an opportunity or idea to share?
+        Feel free to contact me.</p>
+
+        <a class="btn"
+           href="mailto:YOUR_EMAIL@example.com">
+           Send Me an Email
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Your Name | Personal Portfolio</p>
+    <p>Designed with passion ❤️</p>
+</footer>
 
 </body>
 </html>
